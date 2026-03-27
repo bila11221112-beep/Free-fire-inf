@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>FF VIP PANEL | KING BILAL</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at 20% 30%, #0a0f1e, #03060c);
+            font-family: 'Poppins', 'Segoe UI', 'Orbitron', monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 1rem;
+        }
+
+        .vip-container {
+            max-width: 1400px;
+            width: 100%;
+            background: rgba(8, 12, 25, 0.65);
+            backdrop-filter: blur(14px);
+            border-radius: 3rem;
+            border: 1px solid rgba(255, 215, 0, 0.35);
+            box-shadow: 0 25px 45px rgba(0,0,0,0.5), 0 0 0 2px rgba(255,215,0,0.1) inset, 0 0 20px rgba(255,200,0,0.2);
+            padding: 1.8rem;
+            transition: all 0.3s;
+        }
+
+        .gold-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            border-bottom: 2px solid rgba(255, 200, 50, 0.6);
+            padding-bottom: 0.8rem;
+            margin-bottom: 2rem;
+        }
+        .title-vip {
+            font-size: 1.9rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #F5E56B, #D4AF37);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+        .badge-lock {
+            background: #00000066;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            color: #ffd966;
+            border: 1px solid #ffd966;
+            backdrop-filter: blur(4px);
+        }
+
+        .search-panel {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 2rem;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255,215,0,0.25);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: flex-end;
+        }
+        .input-group {
+            flex: 3;
+            min-width: 200px;
+        }
+        .input-group label {
+            display: block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #ffd966;
+            margin-bottom: 0.4rem;
+            font-weight: 600;
+        }
+        .input-group input, .input-group select {
+            width: 100%;
+            background: #0f121f;
+            border: 1px solid #2a2e45;
+            padding: 0.9rem 1rem;
+            border-radius: 1.8rem;
+            color: #f0f0f0;
+            font-weight: 500;
+            font-family: monospace;
+            transition: 0.2s;
+            outline: none;
+        }
+        .input-group input:focus, .input-group select:focus {
+            border-color: #ffcd4a;
+            box-shadow: 0 0 12px rgba(255,205,74,0.4);
+        }
+        .vip-btn {
+            background: linear-gradient(95deg, #b8860b, #e4a022);
+            border: none;
+            padding: 0 2rem;
+            border-radius: 3rem;
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: #0a0c1a;
+            cursor: pointer;
+            transition: 0.2s;
+            height: 52px;
+            font-family: inherit;
+            letter-spacing: 1px;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.3);
+        }
+        .vip-btn:active {
+            transform: scale(0.96);
+            background: linear-gradient(95deg, #d49b2a, #ffcd5a);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 1.6rem;
+            margin-top: 1rem;
+        }
+        .vip-card {
+            background: rgba(12, 18, 32, 0.7);
+            backdrop-filter: blur(5px);
+            border-radius: 1.8rem;
+            padding: 1.2rem 1.5rem;
+            border-left: 4px solid #e4b13b;
+            transition: transform 0.2s;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+        .vip-card:hover {
+            transform: translateY(-4px);
+            border-left-width: 6px;
+        }
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #ffde9c;
+            border-bottom: 1px dashed #ffd96655;
+            display: inline-block;
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+        }
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.6rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            font-size: 0.9rem;
+        }
+        .info-label {
+            color: #9aa3c7;
+            font-weight: 500;
+        }
+        .info-value {
+            color: #ffecb3;
+            font-weight: 600;
+            font-family: monospace;
+            word-break: break-word;
+            text-align: right;
+        }
+        .diamond-value {
+            color: #ffaa44;
+            font-weight: bold;
+            text-shadow: 0 0 5px #ffaa44;
+        }
+        .signature-text {
+            font-style: italic;
+            color: #ffe0a3;
+            background: #00000040;
+            padding: 0.3rem 0.7rem;
+            border-radius: 40px;
+        }
+        .loading-overlay {
+            text-align: center;
+            padding: 3rem;
+            color: #ffd966;
+            font-weight: bold;
+        }
+        .error-message {
+            background: #a1220e80;
+            border-radius: 2rem;
+            padding: 1rem;
+            text-align: center;
+            color: #ffbc9a;
+            margin-top: 1rem;
+        }
+        .developer-credit {
+            margin-top: 2rem;
+            text-align: center;
+            padding: 1rem;
+            border-top: 1px solid rgba(255,215,0,0.3);
+        }
+        .developer-name {
+            font-size: 1.1rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ffd966, #ffb347);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 1px;
+        }
+        .crown-icon {
+            display: inline-block;
+            animation: glow 1.5s ease-in-out infinite;
+        }
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 2px gold; opacity: 0.9; }
+            50% { text-shadow: 0 0 10px #ffcc44; opacity: 1; }
+        }
+        .warning-note {
+            font-size: 0.7rem;
+            color: #ffaa66;
+            background: #1a1a2e;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            display: inline-block;
+            margin-top: 0.5rem;
+        }
+        @media (max-width: 700px) {
+            .vip-container { padding: 1rem; }
+            .gold-header { flex-direction: column; gap: 10px; }
+            .vip-btn { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+<div class="vip-container" id="appContainer">
+    <div class="gold-header">
+        <div class="title-vip">◤ VIP FIRE INSIGHT ◢</div>
+        <div class="badge-lock">🔒 ENCRYPTED PANEL | REAL DATA</div>
+    </div>
+
+    <div class="search-panel">
+        <div class="input-group">
+            <label>🎮 PLAYER UID</label>
+            <input type="text" id="uidInput" placeholder="Enter FF UID (e.g., 5301068880)" value="">
+        </div>
+        <div class="input-group">
+            <label>🌍 SERVER REGION</label>
+            <select id="serverSelect">
+                <option value="PK">🇵🇰 Pakistan (PK)</option>
+                <option value="IN">🇮🇳 India (IN)</option>
+                <option value="ID">🇮🇩 Indonesia (ID)</option>
+                <option value="BR">🇧🇷 Brazil (BR)</option>
+                <option value="VN">🇻🇳 Vietnam (VN)</option>
+                <option value="TH">🇹🇭 Thailand (TH)</option>
+                <option value="EG">🇪🇬 Egypt (EG)</option>
+            </select>
+        </div>
+        <button class="vip-btn" id="fetchBtn">⚡ FETCH DATA ⚡</button>
+    </div>
+
+    <div id="dataDisplayArea">
+        <div class="loading-overlay" style="opacity:0.7;">✨ ENTER UID & CLICK FETCH ✨<br>🔐 Secure API Bridge Active</div>
+    </div>
+    
+    <div class="developer-credit">
+        <span class="crown-icon">👑</span> <span class="developer-name">Developer Bilal 👑 King</span> <span class="crown-icon">👑</span><br>
+        <span style="font-size: 0.7rem; color: #7a6a3a;">| VIP SECURE SYSTEM | REAL-TIME STATS |</span>
+    </div>
+</div>
+
+<script>
+    // =====================================================
+    // VIP FREE FIRE DATA FETCHER | FIXED DIAMOND & DATA DISPLAY
+    // DEVELOPER: BILAL 👑 KING | ACCURATE FIELD MAPPING
+    // =====================================================
+    (function() {
+        const _API_GATEWAY = "https://ammarhackerffinfoapi.vercel.app/get_player_personal_show";
+        
+        let uidInput, serverSelect, fetchBtn, displayArea;
+        
+        window.addEventListener('DOMContentLoaded', () => {
+            uidInput = document.getElementById('uidInput');
+            serverSelect = document.getElementById('serverSelect');
+            fetchBtn = document.getElementById('fetchBtn');
+            displayArea = document.getElementById('dataDisplayArea');
+            
+            if(uidInput) uidInput.value = '';
+            
+            fetchBtn.addEventListener('click', secureFetchHandler);
+            uidInput.addEventListener('keypress', (e) => {
+                if(e.key === 'Enter') secureFetchHandler();
+            });
+        });
+        
+        async function secureFetchHandler() {
+            let uid = uidInput.value.trim();
+            let server = serverSelect.value;
+            
+            if(!uid) {
+                showError("❌ INVALID UID: Please enter a valid FreeFire UID");
+                return;
+            }
+            if(!/^\d{6,12}$/.test(uid)) {
+                showError("⚠️ UID must contain only numbers (6-12 digits)");
+                return;
+            }
+            
+            displayArea.innerHTML = `<div class="loading-overlay">🔍 FETCHING VIP DATA · SECURE CONNECTION<br>⏳ PLAYER ID: ${escapeHtml(uid)} | SERVER: ${server}</div>`;
+            
+            try {
+                const url = `${_API_GATEWAY}?server=${encodeURIComponent(server)}&uid=${encodeURIComponent(uid)}`;
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 15000);
+                const response = await fetch(url, { 
+                    signal: controller.signal,
+                    headers: { 'Accept': 'application/json' }
+                });
+                clearTimeout(timeoutId);
+                
+                if(!response.ok) throw new Error(`HTTP ${response.status}`);
+                const jsonData = await response.json();
+                
+                if(!jsonData || (!jsonData.basicinfo && !jsonData.profileinfo)) {
+                    throw new Error("API returned empty or invalid player data");
+                }
+                renderVipDashboard(jsonData, uid, server);
+            } catch(err) {
+                console.warn("Fetch error", err);
+                let errorMsg = err.message === "AbortError" ? "Request timeout: server slow" : err.message;
+                showError(`🔻 FETCH FAILED: ${errorMsg || "Network issue"} \nCheck UID or Server Region`);
+            }
+        }
+        
+        function renderVipDashboard(data, queriedUid, regionCode) {
+            if(!data.basicinfo && !data.socialinfo) {
+                showError("Player data incomplete. Possibly private account or invalid UID.");
+                return;
+            }
+            
+            const basic = data.basicinfo || {};
+            const profile = data.profileinfo || {};
+            const social = data.socialinfo || {};
+            const pet = data.petinfo || {};
+            const credit = data.creditscoreinfo || {};
+            const diamondRes = data.diamondcostres || {};
+            const clan = data.clanbasicinfo || {};
+            
+            // FIX: Proper diamond display - show actual diamond cost/spent
+            // If diamondcost exists show it, else show 0 with proper formatting
+            let diamondAmount = (diamondRes.diamondcost !== undefined && diamondRes.diamondcost !== null) ? diamondRes.diamondcost : 0;
+            
+            const formatUnixDate = (ts) => {
+                if(!ts || ts == 0) return 'N/A';
+                const date = new Date(parseInt(ts) * 1000);
+                if(isNaN(date.getTime())) return 'Invalid Date';
+                return date.toLocaleDateString() + ' ' + date.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+            };
+            
+            // Format account type nicely
+            let accountTypeText = "Standard";
+            if(basic.accounttype === 1) accountTypeText = "👤 Guest / Normal";
+            if(basic.accounttype === 2) accountTypeText = "⭐ Facebook";
+            if(basic.accounttype === 3) accountTypeText = "🍏 Apple ID";
+            if(basic.accounttype === 4) accountTypeText = "📱 Google";
+            if(basic.accounttype === 5) accountTypeText = "🎮 VK";
+            
+            let html = `<div class="stats-grid">`;
+            
+            // CARD 1: BASIC IDENTITY & RANK (Fixed all fields)
+            html += `
+                <div class="vip-card">
+                    <div class="card-title">🎖️ ELITE IDENTITY</div>
+                    <div class="info-row"><span class="info-label">🔹 Nickname</span><span class="info-value">${escapeHtml(basic.nickname || 'Unknown Player')}</span></div>
+                    <div class="info-row"><span class="info-label">🆔 Account ID</span><span class="info-value">${basic.accountid || queriedUid}</span></div>
+                    <div class="info-row"><span class="info-label">🌍 Region / Server</span><span class="info-value">${basic.region || regionCode}</span></div>
+                    <div class="info-row"><span class="info-label">⭐ Level</span><span class="info-value">Lv.${basic.level || 0} <span style="font-size:0.7rem;">(${(basic.exp || 0).toLocaleString()} EXP)</span></span></div>
+                    <div class="info-row"><span class="info-label">🏆 BR Rank Points</span><span class="info-value">${(basic.rankingpoints || 0).toLocaleString()} pts (Rank ${basic.rank || 0})</span></div>
+                    <div class="info-row"><span class="info-label">🎯 CS Rank Max</span><span class="info-value">${basic.csmaxrank || basic.csrank || 'N/A'}</span></div>
+                    <div class="info-row"><span class="info-label">❤️ Total Likes</span><span class="info-value">${(basic.liked || 0).toLocaleString()}</span></div>
+                    <div class="info-row"><span class="info-label">📅 Last Login</span><span class="info-value">${formatUnixDate(basic.lastloginat)}</span></div>
+                    <div class="info-row"><span class="info-label">🗓️ Account Created</span><span class="info-value">${formatUnixDate(basic.createat)}</span></div>
+                </div>
+            `;
+            
+            // CARD 2: SOCIAL & PERSONAL INFO (Fixed gender display)
+            let genderLabel = (social.gender || '').replace('GENDER', '');
+            if(genderLabel === 'MALE') genderLabel = '♂️ Male';
+            if(genderLabel === 'FEMALE') genderLabel = '♀️ Female';
+            if(!genderLabel) genderLabel = 'Not Specified';
+            
+            let timeOnlineLabel = (social.timeonline || '').replace('TIMEONLINE', '').replace('WORKDAY', 'Work Day').replace('WEEKEND', 'Weekend');
+            let socialTags = (social.socialtag || []).map(t => t.replace('SOCIALTAG', '').replace('VOICEOFF', '🔇 Voice Off').replace('VOICEON', '🎤 Voice On')).join(', ');
+            let rankShowLabel = (social.rankshow || '').replace('RANKSHOW', '');
+            
+            html += `
+                <div class="vip-card">
+                    <div class="card-title">🗣️ PROFILE & SOCIAL</div>
+                    <div class="info-row"><span class="info-label">✍️ Signature</span><span class="info-value signature-text">“${escapeHtml(social.signature || 'No signature set')}”</span></div>
+                    <div class="info-row"><span class="info-label">⚥ Gender</span><span class="info-value">${genderLabel}</span></div>
+                    <div class="info-row"><span class="info-label">🌐 Language</span><span class="info-value">${(social.language || '').replace('LANGUAGE', '') || 'English'}</span></div>
+                    <div class="info-row"><span class="info-label">⏱️ Active Time</span><span class="info-value">${timeOnlineLabel || 'Flexible'}</span></div>
+                    <div class="info-row"><span class="info-label">🎮 Preferred Mode</span><span class="info-value">${(social.modeprefer || '').replace('MODEPREFER', '') || 'Battle Royale'}</span></div>
+                    <div class="info-row"><span class="info-label">🏅 Rank Display</span><span class="info-value">${rankShowLabel || 'BR'}</span></div>
+                    <div class="info-row"><span class="info-label">🏷️ Social Settings</span><span class="info-value">${socialTags || 'Default'}</span></div>
+                    <div class="info-row"><span class="info-label">⭐ VIP Star Status</span><span class="info-value">${profile.ismarkedstar ? '🌟 ACTIVE (Marked Star)' : '⚪ Not Marked'}</span></div>
+                </div>
+            `;
+            
+            // CARD 3: PET, CREDITS & DIAMOND (FIXED DIAMOND DISPLAY)
+            let petName = pet.id ? `🐾 Pet ID: ${pet.id}` : 'No pet equipped';
+            let petLevel = pet.level ? `Lv.${pet.level}` : '';
+            let petExp = pet.exp ? `(${pet.exp} XP)` : '';
+            
+            html += `
+                <div class="vip-card">
+                    <div class="card-title">🐉 PET SYSTEM & ECONOMY</div>
+                    <div class="info-row"><span class="info-label">🐕 Active Pet</span><span class="info-value">${petName} ${petLevel} ${petExp}</span></div>
+                    <div class="info-row"><span class="info-label">🎨 Pet Skin ID</span><span class="info-value">${pet.skinid || 'Default Skin'}</span></div>
+                    <div class="info-row"><span class="info-label">💎 TOTAL DIAMONDS SPENT</span><span class="info-value diamond-value">💎 ${diamondAmount.toLocaleString()} 💎</span></div>
+                    <div class="info-row"><span class="info-label">⭐ Credit Score</span><span class="info-value">${credit.creditscore || 100} / 100 ${(credit.creditscore === 100) ? '✓ Perfect' : (credit.creditscore < 60 ? '⚠️ Low' : '')}</span></div>
+                    <div class="info-row"><span class="info-label">🎁 Reward Status</span><span class="info-value">${(credit.rewardstate || '').replace('REWARDSTATE', '').replace('UNCLAIMED', 'Unclaimed') || 'Available'}</span></div>
+                    <div class="info-row"><span class="info-label">📆 Credit Period End</span><span class="info-value">${formatUnixDate(credit.periodicsummaryendtime)}</span></div>
+                </div>
+            `;
+            
+            // CARD 4: EQUIPPED SKILLS & CLOTHES
+            let skillsArr = profile.equipedskills || [];
+            let skillDisplay = skillsArr.length ? skillsArr.map(s => s.toString().slice(-6)).join(' · ') : 'No skills equipped';
+            let clothesIds = (profile.clothes || []).join(', ');
+            if(!clothesIds) clothesIds = 'Default Outfit';
+            
+            html += `
+                <div class="vip-card">
+                    <div class="card-title">⚔️ LOADOUT & ABILITIES</div>
+                    <div class="info-row"><span class="info-label">👕 Equipped Clothes</span><span class="info-value">${clothesIds}</span></div>
+                    <div class="info-row"><span class="info-label">🧩 Active Skills</span><span class="info-value" style="font-size:0.7rem; max-width:200px;">${skillDisplay}</span></div>
+                    <div class="info-row"><span class="info-label">🎯 PVE Weapon Slot</span><span class="info-value">Slot ${profile.pveprimaryweapon || 1}</span></div>
+                    <div class="info-row"><span class="info-label">✨ Tailor Effects</span><span class="info-value">${(profile.clothestailoreffects || []).length > 0 ? (profile.clothestailoreffects || []).join(', ') : 'None'}</span></div>
+                    <div class="info-row"><span class="info-label">🪪 Avatar ID</span><span class="info-value">${profile.avatarid || basic.headpic || 'N/A'}</span></div>
+                    <div class="info-row"><span class="info-label">🎨 Banner ID</span><span class="info-value">${basic.bannerid || 'N/A'}</span></div>
+                </div>
+            `;
+            
+            // CARD 5: CLAN & HIPPO RANK
+            let clanName = (clan && clan.name) ? clan.name : '⚔️ No Clan Member';
+            let clanLevel = (clan && clan.level) ? `Lv.${clan.level}` : '';
+            let clanRole = (clan && clan.role) ? `(${clan.role})` : '';
+            
+            html += `
+                <div class="vip-card">
+                    <div class="card-title">🏰 CLAN & LEADERBOARD</div>
+                    <div class="info-row"><span class="info-label">🛡️ Clan Info</span><span class="info-value">${clanName} ${clanLevel} ${clanRole}</span></div>
+                    <div class="info-row"><span class="info-label">🦛 Hippo Rank</span><span class="info-value">#${basic.hipporank || 0} (${basic.hipporankingpoints || 0} pts)</span></div>
+                    <div class="info-row"><span class="info-label">🎖️ Max BR Rank Achieved</span><span class="info-value">${basic.maxrank || basic.rank || 'N/A'}</span></div>
+                    <div class="info-row"><span class="info-label">💼 Gamebag ID</span><span class="info-value">${basic.gamebagshow || 'Default'}</span></div>
+                    <div class="info-row"><span class="info-label">🔖 Badge ID</span><span class="info-value">${basic.badgeid || 'None'}</span></div>
+                    <div class="info-row"><span class="info-label">📌 Pin ID</span><span class="info-value">${basic.pinid || 'N/A'}</span></div>
+                </div>
+            `;
+            
+            // CARD 6: ACCOUNT SECURITY & MISC
+            let extStatus = (basic.externaliconinfo && basic.externaliconinfo.status) ? basic.externaliconinfo.status.replace('EXTERNALICONSTATUS', '').replace('NOTINUSE', 'Not Active') : 'Inactive';
+            let showType = (basic.externaliconinfo && basic.externaliconinfo.showtype) ? basic.externaliconinfo.showtype.replace('EXTERNALICONSHOWTYPE', '') : 'N/A';
+            
+            html += `
+                <div class="vip-card">
+                    <div class="card-title">🔐 ACCOUNT SECURITY</div>
+                    <div class="info-row"><span class="info-label">👤 Account Type</span><span class="info-value">${accountTypeText}</span></div>
+                    <div class="info-row"><span class="info-label">📸 External Icon</span><span class="info-value">${extStatus}</span></div>
+                    <div class="info-row"><span class="info-label">🔄 Icon Visibility</span><span class="info-value">${showType || 'Friends Only'}</span></div>
+                    <div class="info-row"><span class="info-label">📅 Current Season</span><span class="info-value">Season ${basic.seasonid || 'N/A'}</span></div>
+                    <div class="info-row"><span class="info-label">✨ Item Tags</span><span class="info-value">${(basic.itemtaginfo || []).length} items</span></div>
+                    <div class="info-row"><span class="info-label">🔒 Protection</span><span class="info-value">VIP Encrypted</span></div>
+                </div>
+            `;
+            
+            html += `</div>`;
+            
+            // Full skillset display if many skills
+            if(skillsArr.length > 0) {
+                html += `<div style="margin-top: 1rem; text-align: center; background: linear-gradient(90deg, #00000033, #2a2418, #00000033); border-radius: 2rem; padding: 0.8rem; font-size: 0.7rem; color: #ffd966;">
+                    ⚡ COMPLETE SKILLSET (${skillsArr.length} SKILLS): ${skillsArr.map(s => s.toString()).join(' · ')} ⚡
+                </div>`;
+            }
+            
+            // Add warning note about diamond data
+            if(diamondAmount === 0) {
+                html += `<div class="warning-note" style="display: block; text-align: center; margin-top: 0.8rem;">ℹ️ Note: Diamond cost shows total spent on account (may be 0 for new/private profiles)</div>`;
+            }
+            
+            displayArea.innerHTML = html;
+        }
+        
+        function showError(msg) {
+            displayArea.innerHTML = `<div class="error-message">⚠️ ${escapeHtml(msg)}</div><div class="loading-overlay" style="margin-top:1rem;">🔄 Double-check UID / Server or try again later</div>`;
+        }
+        
+        function escapeHtml(str) {
+            if(!str) return '';
+            return String(str).replace(/[&<>]/g, function(m) {
+                if(m === '&') return '&amp;';
+                if(m === '<') return '&lt;';
+                if(m === '>') return '&gt;';
+                return m;
+            });
+        }
+    })();
+</script>
+</body>
+</html>
